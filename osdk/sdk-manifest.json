@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIso3166Com",
+  "ontologySha256": "3dce332d2381f7851b878db78be6f34d424429bbcd125c85bb03ddd68c3634d3",
+  "ontologyMetadataSha256": "6e354398c9eb080c2f668602bdf978fbf311114e4e090c6e7e3605511ed759b9",
+  "sdkTreeSha256": "18284ccffe583fd2e30da5911bc9efb94f6075f9a15afc77018a27c9d27db32e",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9de195993a413dbf761fbfb85f8e427c7d13e668728801ac49b91ffe303fcd15"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f0473a13fb9589689d55ac1127208ddecbac11805f889e6e7d36149ce3d386f9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "d4d82b8b60e8ae65e56208674775211ae4e6fcdb3fa1961c649d20dff61d1714"
+    },
+    {
+      "path": "sdk/ontology/actions/amendStatuteProvision.ts",
+      "sha256": "431dc4aa10e76243c61118ea9b5f03db312421f794ce53d0513e4f40c6c56f6f"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceArmpGate.ts",
+      "sha256": "28d977eb21b052de20222dfb7444db3716af7e494ed4fb8c17d08b17fa6cbc47"
+    },
+    {
+      "path": "sdk/ontology/actions/fileEProcurementSubmission.ts",
+      "sha256": "29d2105bf803e0dfd1dd47c430cda5f64c4217ba1fb54eac2643553eb0881e4d"
+    },
+    {
+      "path": "sdk/ontology/actions/issueRccmRecord.ts",
+      "sha256": "4a77cdbb3466ddd2c2dfb69276cfc0e837260adfefb133b07d8b28406286688a"
+    },
+    {
+      "path": "sdk/ontology/actions/openDncmpOversight.ts",
+      "sha256": "67e3e340882d12bb0f169b34cffc489be2822e0f39089f83531d340c557f98b7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerBaitaiKisha.ts",
+      "sha256": "65d02756a94e3fe4b78f35e3049780d5fbdf61f2674cdf3a533c698580ab5f3b"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "cd67b888ca76c4a10a30a26bfb070aa3526cbc343b77a0a55c5d6bbf3807788b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ee1ddc034bccd36252f7137e46a73ed8e681c5e13db150b715407b6beb95ff50"
+    },
+    {
+      "path": "sdk/ontology/objects/ArmpProcurementGate.ts",
+      "sha256": "64979df19ef8545e8889eabe3eadeb958f10b92a8b1c16f6ecd114fd8dec3356"
+    },
+    {
+      "path": "sdk/ontology/objects/BaitaiKisha.ts",
+      "sha256": "774a873d6e2a1b2d8297b7fb6a47027125825eaf70aaff9cd084d33d2ca1d6e1"
+    },
+    {
+      "path": "sdk/ontology/objects/DncmpOversightCase.ts",
+      "sha256": "7744dae330cd804afdbbc96aab79746b87ad94ca876657a5f4d111e6eb0ad7ef"
+    },
+    {
+      "path": "sdk/ontology/objects/EprocurementSubmission.ts",
+      "sha256": "ca24110c8afaecbd42aaad1a0adc5cb44d8a7716779a27687fa2209a23f165a2"
+    },
+    {
+      "path": "sdk/ontology/objects/RccmRecord.ts",
+      "sha256": "c2f5543d79e42c318b81355c852ef86a43961afc53c053c61bb2418de04850e4"
+    },
+    {
+      "path": "sdk/ontology/objects/StatuteProvision.ts",
+      "sha256": "6528eae5f2f1ff584f8cf450690b32c094f87382763060e251c7827842b907c2"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
