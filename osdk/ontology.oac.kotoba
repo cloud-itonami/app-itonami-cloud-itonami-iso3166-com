@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-com
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.comorosmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-com")
+  (:iri-base "https://itonami.cloud/ns/comoros-market-entry-compliance#")
+
+  (class :comoros-market-entry-compliance/BaitaiKisha
+    (:extends [:kotoba/Resource])
+    (:implements [:comoros-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :comoros-market-entry-compliance/entityId)
+    (:required [:comoros-market-entry-compliance/entityId :comoros-market-entry-compliance/legalName :comoros-market-entry-compliance/registrationDate :comoros-market-entry-compliance/capitalAmount :comoros-market-entry-compliance/isForeignOwned :comoros-market-entry-compliance/sectorCode :comoros-market-entry-compliance/rccmId :comoros-market-entry-compliance/gateId :comoros-market-entry-compliance/caseId])
+    (:invariant "A BaitaiKisha entity must hold an active RCCM record before any procurement gate can be evaluated against it.")
+    (:meaning "governor"))
+
+  (class :comoros-market-entry-compliance/RccmRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:comoros-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :comoros-market-entry-compliance/rccmId)
+    (:required [:comoros-market-entry-compliance/rccmId :comoros-market-entry-compliance/issuedDate :comoros-market-entry-compliance/expiryDate :comoros-market-entry-compliance/tribunalJurisdiction :comoros-market-entry-compliance/isActive :comoros-market-entry-compliance/ohadaActReference])
+    (:invariant "An ARMP procurement gate of type 'exclusion' must cite a specific article from the Code des Marchés Publics 2022 as its legal basis.")
+    (:meaning "gatekeeper"))
+
+  (class :comoros-market-entry-compliance/ArmpProcurementGate
+    (:extends [:kotoba/Resource])
+    (:implements [:comoros-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :comoros-market-entry-compliance/gateId)
+    (:required [:comoros-market-entry-compliance/gateId :comoros-market-entry-compliance/gateType :comoros-market-entry-compliance/legalBasis :comoros-market-entry-compliance/decisionDate :comoros-market-entry-compliance/isEnforced :comoros-market-entry-compliance/reviewDeadline :comoros-market-entry-compliance/submissionId])
+    (:invariant "Every DNCMP oversight case must record the opening timestamp and assign a severity level before resolution.")
+    (:meaning "auditor"))
+
+  (class :comoros-market-entry-compliance/DncmpOversightCase
+    (:extends [:kotoba/Resource])
+    (:implements [:comoros-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :comoros-market-entry-compliance/caseId)
+    (:required [:comoros-market-entry-compliance/caseId :comoros-market-entry-compliance/openedDate :comoros-market-entry-compliance/severityLevel :comoros-market-entry-compliance/findingsSummary :comoros-market-entry-compliance/isResolved :comoros-market-entry-compliance/resolutionDate])
+    (:invariant "An EProcurementSubmission cannot be marked eligible unless the associated BaitaiKisha has no active ARMP exclusion gate.")
+    (:meaning "validator"))
+
+  (class :comoros-market-entry-compliance/EprocurementSubmission
+    (:extends [:kotoba/Resource])
+    (:implements [:comoros-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :comoros-market-entry-compliance/submissionId)
+    (:required [:comoros-market-entry-compliance/submissionId :comoros-market-entry-compliance/tenderReference :comoros-market-entry-compliance/submittedAt :comoros-market-entry-compliance/bidAmount :comoros-market-entry-compliance/isEligible :comoros-market-entry-compliance/decreeReference])
+    (:invariant "Every ArmpProcurementGate must be grounded by at least one StatuteProvision that is not marked as amended.")
+    (:meaning "authority"))
+
+  (class :comoros-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:comoros-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :comoros-market-entry-compliance/provisionId)
+    (:required [:comoros-market-entry-compliance/provisionId :comoros-market-entry-compliance/articleNumber :comoros-market-entry-compliance/lawReference :comoros-market-entry-compliance/effectiveDate :comoros-market-entry-compliance/isAmended :comoros-market-entry-compliance/amendmentReference :comoros-market-entry-compliance/gateId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A codified legal provision from Comorian public procurement law (Loi n°22-011/AU, Code des Marchés Publics 2022) used as a governance rule source."))
+
+  (relation :comoros-market-entry-compliance/rccmIssuedFor
+    (:from :comoros-market-entry-compliance/RccmRecord)
+    (:to :comoros-market-entry-compliance/BaitaiKisha)
+    (:foreign-key :comoros-market-entry-compliance/rccmId))
+
+  (relation :comoros-market-entry-compliance/procurementGateAppliesTo
+    (:from :comoros-market-entry-compliance/ArmpProcurementGate)
+    (:to :comoros-market-entry-compliance/BaitaiKisha)
+    (:foreign-key :comoros-market-entry-compliance/gateId))
+
+  (relation :comoros-market-entry-compliance/oversightCaseCovers
+    (:from :comoros-market-entry-compliance/DncmpOversightCase)
+    (:to :comoros-market-entry-compliance/BaitaiKisha)
+    (:foreign-key :comoros-market-entry-compliance/caseId))
+
+  (relation :comoros-market-entry-compliance/submissionSubjectTo
+    (:from :comoros-market-entry-compliance/EprocurementSubmission)
+    (:to :comoros-market-entry-compliance/ArmpProcurementGate)
+    (:foreign-key :comoros-market-entry-compliance/submissionId))
+
+  (relation :comoros-market-entry-compliance/gateGroundedBy
+    (:from :comoros-market-entry-compliance/ArmpProcurementGate)
+    (:to :comoros-market-entry-compliance/StatuteProvision)
+    (:foreign-key :comoros-market-entry-compliance/gateId))
+
+  (action :comoros-market-entry-compliance/register-baitai-kisha
+    (:target :comoros-market-entry-compliance/BaitaiKisha)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new company entity record in the ANPI registration system, validating sector code and capital requirements."))
+
+  (action :comoros-market-entry-compliance/issue-rccm-record
+    (:target :comoros-market-entry-compliance/RccmRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issue or renew a commercial registry record through the Tribunal de Commerce, verifying OHADA compliance."))
+
+  (action :comoros-market-entry-compliance/enforce-armp-gate
+    (:target :comoros-market-entry-compliance/ArmpProcurementGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activate or deactivate a procurement exclusion or prescription gate under the Code des Marchés Publics 2022."))
+
+  (action :comoros-market-entry-compliance/open-dncmp-oversight
+    (:target :comoros-market-entry-compliance/DncmpOversightCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Open a new compliance oversight case by the Direction Nationale de Contrôle des Marchés Publics."))
+
+  (action :comoros-market-entry-compliance/file-e-procurement-submission
+    (:target :comoros-market-entry-compliance/EprocurementSubmission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a tender bid through the Comores Marchés Publics e-procurement system, triggering eligibility verification."))
+
+  (action :comoros-market-entry-compliance/amend-statute-provision
+    (:target :comoros-market-entry-compliance/StatuteProvision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a statute provision as amended and link to the amending legislation reference."))
+
+)
