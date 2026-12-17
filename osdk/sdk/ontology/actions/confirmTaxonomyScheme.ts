@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace issueRccmRecord {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -29,44 +47,38 @@ export namespace issueRccmRecord {
       nullable: false;
       type: 'string';
     };
-    expiryDate: {
-      displayName: 'ExpiryDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    issuedDate: {
-      displayName: 'IssuedDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    ohadaActReference: {
-      displayName: 'OhadaActReference';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    rccmId: {
-      displayName: 'RccmId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    tribunalJurisdiction: {
-      displayName: 'TribunalJurisdiction';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,28 +98,32 @@ export namespace issueRccmRecord {
   };
 
   /**
-   * Issue or renew a commercial registry record through the Tribunal de Commerce, verifying OHADA compliance.
+   * Confirm ISO3166-COM scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiryDate: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly issuedDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly ohadaActReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly rccmId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly tribunalJurisdiction: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace issueRccmRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issue or renew a commercial registry record through the Tribunal de Commerce, verifying OHADA compliance.
+     * Confirm ISO3166-COM scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: issueRccmRecord.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<issueRccmRecord.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Issue or renew a commercial registry record through the Tribunal de Commerce, verifying OHADA compliance.
+ * Confirm ISO3166-COM scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} expiryDate
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} issuedDate
- * @param {ActionParam.PrimitiveType<"string">} [ohadaActReference]
- * @param {ActionParam.PrimitiveType<"string">} rccmId
- * @param {ActionParam.PrimitiveType<"string">} tribunalJurisdiction
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface issueRccmRecord extends ActionDefinition<issueRccmRecord.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'issueRccmRecord';
-    description: 'Issue or renew a commercial registry record through the Tribunal de Commerce, verifying OHADA compliance.';
-    displayName: 'Issue RCCM Record';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISO3166-COM scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      RccmRecord: {
+      Iso3166ComSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: issueRccmRecord.ParamsDefinition;
-    rid: 'ri.action.issue-rccm-record';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'issue-rccm-record';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: issueRccmRecord.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'issueRccmRecord';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'issue-rccm-record';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const issueRccmRecord: issueRccmRecord = {
-  apiName: 'issueRccmRecord',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'issue-rccm-record',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

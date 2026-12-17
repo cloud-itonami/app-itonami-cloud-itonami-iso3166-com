@@ -8,14 +8,20 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace fileEProcurementSubmission {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bidAmount: {
-      displayName: 'BidAmount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,10 +29,10 @@ export namespace fileEProcurementSubmission {
       nullable: false;
       type: 'timestamp';
     };
-    decreeReference: {
-      displayName: 'DecreeReference';
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     egressPermitted: {
@@ -47,26 +53,32 @@ export namespace fileEProcurementSubmission {
       nullable: false;
       type: 'string';
     };
-    isEligible: {
-      displayName: 'IsEligible';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    submissionId: {
-      displayName: 'SubmissionId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    submittedAt: {
-      displayName: 'SubmittedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
-    tenderReference: {
-      displayName: 'TenderReference';
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,14 +98,16 @@ export namespace fileEProcurementSubmission {
   };
 
   /**
-   * Submit a tender bid through the Comores Marchés Publics e-procurement system, triggering eligibility verification.
+   * Record a verified crosswalk edge from ISO3166-COM.
    */
   export interface Params {
-    readonly bidAmount: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly decreeReference?: ActionParam.PrimitiveType<'string'> | null;
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -101,13 +115,15 @@ export namespace fileEProcurementSubmission {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEligible?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly submissionId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submittedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly tenderReference: ActionParam.PrimitiveType<'string'>;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace fileEProcurementSubmission {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit a tender bid through the Comores Marchés Publics e-procurement system, triggering eligibility verification.
+     * Record a verified crosswalk edge from ISO3166-COM.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: fileEProcurementSubmission.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<fileEProcurementSubmission.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submit a tender bid through the Comores Marchés Publics e-procurement system, triggering eligibility verification.
+ * Record a verified crosswalk edge from ISO3166-COM.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} bidAmount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [decreeReference]
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEligible]
- * @param {ActionParam.PrimitiveType<"string">} submissionId
- * @param {ActionParam.PrimitiveType<"timestamp">} submittedAt
- * @param {ActionParam.PrimitiveType<"string">} tenderReference
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface fileEProcurementSubmission extends ActionDefinition<fileEProcurementSubmission.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'fileEProcurementSubmission';
-    description: 'Submit a tender bid through the Comores Marchés Publics e-procurement system, triggering eligibility verification.';
-    displayName: 'File E-Procurement Submission';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISO3166-COM.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      EprocurementSubmission: {
+      Iso3166ComCrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: fileEProcurementSubmission.ParamsDefinition;
-    rid: 'ri.action.file-e-procurement-submission';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'file-e-procurement-submission';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: fileEProcurementSubmission.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'fileEProcurementSubmission';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'file-e-procurement-submission';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const fileEProcurementSubmission: fileEProcurementSubmission = {
-  apiName: 'fileEProcurementSubmission',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'file-e-procurement-submission',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,23 +1,16 @@
-export {
-  amendStatuteProvision,
-  enforceArmpGate,
-  fileEProcurementSubmission,
-  issueRccmRecord,
-  openDncmpOversight,
-  registerBaitaiKisha,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ArmpProcurementGate,
-  BaitaiKisha,
-  DncmpOversightCase,
-  EprocurementSubmission,
-  RccmRecord,
-  StatuteProvision,
+  RepositoryAnchor,
+  Iso3166ComConceptNode,
+  Iso3166ComCrosswalkEdge,
+  Iso3166ComReceipt,
+  Iso3166ComSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

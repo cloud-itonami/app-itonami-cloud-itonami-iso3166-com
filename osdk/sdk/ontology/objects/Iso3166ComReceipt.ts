@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BaitaiKisha } from './BaitaiKisha.js';
+import type { Iso3166ComSchemeEntry } from './Iso3166ComSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DncmpOversightCase {
+export namespace Iso3166ComReceipt {
   export type PropertyKeys =
-    | 'caseId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'findingsSummary'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'openedDate'
-    | 'resolutionDate'
-    | 'severityLevel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly oversightCases: BaitaiKisha.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166ComSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CaseId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly caseId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +64,45 @@ export namespace DncmpOversightCase {
     /**
      *   property status: active
      *
-     *   display name: 'FindingsSummary'
-     */
-    readonly findingsSummary: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpenedDate'
+     *   display name: 'ReceiptId'
      */
-    readonly openedDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ResolutionDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resolutionDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeverityLevel'
+     *   display name: 'RootCid'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace DncmpOversightCase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DncmpOversightCase, DncmpOversightCase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ComReceipt, Iso3166ComReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DncmpOversightCase.Props = keyof DncmpOversightCase.Props,
-  > = $Osdk.Instance<DncmpOversightCase, OPTIONS, K>;
+    K extends keyof Iso3166ComReceipt.Props = keyof Iso3166ComReceipt.Props,
+  > = $Osdk.Instance<Iso3166ComReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DncmpOversightCase.Props = keyof DncmpOversightCase.Props,
+    K extends keyof Iso3166ComReceipt.Props = keyof Iso3166ComReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DncmpOversightCase extends $ObjectTypeDefinition {
+export interface Iso3166ComReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DncmpOversightCase';
-  primaryKeyApiName: 'caseId';
+  apiName: 'Iso3166ComReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DncmpOversightCase.ObjectSet;
-    props: DncmpOversightCase.Props;
-    linksType: DncmpOversightCase.Links;
-    strictProps: DncmpOversightCase.StrictProps;
-    requiredProps: 'caseId';
-    apiName: 'DncmpOversightCase';
-    description: 'An oversight or audit case opened by the Direction Nationale de Contrôle des Marchés Publics (DNCMP) for compliance monitoring.';
-    displayName: 'DNCMP Oversight Case';
+    objectSet: Iso3166ComReceipt.ObjectSet;
+    props: Iso3166ComReceipt.Props;
+    linksType: Iso3166ComReceipt.Links;
+    strictProps: Iso3166ComReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166ComReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-COM.';
+    displayName: 'ISO3166-COM Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface DncmpOversightCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      oversightCases: $ObjectMetadata.Link<BaitaiKisha, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166ComSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'caseId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CaseId'
+       *   display name: 'CanonicalTargetId'
        */
-      caseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +199,45 @@ export interface DncmpOversightCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingsSummary'
-       */
-      findingsSummary: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpenedDate'
+       *   display name: 'ReceiptId'
        */
-      openedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResolutionDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      resolutionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeverityLevel'
+       *   display name: 'RootCid'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface DncmpOversightCase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.DncmpOversightCase';
+    rid: 'ri.Iso3166ComReceipt';
     status: 'ACTIVE';
-    titleProperty: 'caseId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DncmpOversightCase = {
+export const Iso3166ComReceipt = {
   type: 'object',
-  apiName: 'DncmpOversightCase',
+  apiName: 'Iso3166ComReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'caseId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DncmpOversightCase',
+    rid: 'ri.Iso3166ComReceipt',
   },
-} satisfies DncmpOversightCase & { internalDoNotUseMetadata: { rid: string } } as DncmpOversightCase;
+} satisfies Iso3166ComReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166ComReceipt;

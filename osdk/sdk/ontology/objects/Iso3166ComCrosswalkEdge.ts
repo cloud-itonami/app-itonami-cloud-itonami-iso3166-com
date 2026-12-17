@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ArmpProcurementGate } from './ArmpProcurementGate.js';
+import type { Iso3166ComConceptNode } from './Iso3166ComConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EprocurementSubmission {
+export namespace Iso3166ComCrosswalkEdge {
   export type PropertyKeys =
-    | 'bidAmount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decreeReference'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEligible'
-    | 'submissionId'
-    | 'submittedAt'
-    | 'tenderReference'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly subjectGates: ArmpProcurementGate.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166ComConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BidAmount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bidAmount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +58,9 @@ export namespace EprocurementSubmission {
     /**
      *   property status: active
      *
-     *   display name: 'DecreeReference'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decreeReference: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace EprocurementSubmission {
     /**
      *   property status: active
      *
-     *   display name: 'IsEligible'
+     *   display name: 'MappingRelation'
      */
-    readonly isEligible: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly submissionId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TenderReference'
+     *   display name: 'TargetConceptCode'
      */
-    readonly tenderReference: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace EprocurementSubmission {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EprocurementSubmission, EprocurementSubmission.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166ComCrosswalkEdge, Iso3166ComCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EprocurementSubmission.Props = keyof EprocurementSubmission.Props,
-  > = $Osdk.Instance<EprocurementSubmission, OPTIONS, K>;
+    K extends keyof Iso3166ComCrosswalkEdge.Props = keyof Iso3166ComCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166ComCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EprocurementSubmission.Props = keyof EprocurementSubmission.Props,
+    K extends keyof Iso3166ComCrosswalkEdge.Props = keyof Iso3166ComCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EprocurementSubmission extends $ObjectTypeDefinition {
+export interface Iso3166ComCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EprocurementSubmission';
-  primaryKeyApiName: 'submissionId';
+  apiName: 'Iso3166ComCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EprocurementSubmission.ObjectSet;
-    props: EprocurementSubmission.Props;
-    linksType: EprocurementSubmission.Links;
-    strictProps: EprocurementSubmission.StrictProps;
-    requiredProps: 'submissionId';
-    apiName: 'EprocurementSubmission';
-    description: 'A tender or procurement submission filed through the Comores Marchés Publics e-procurement system (décret n°23-080/PR du 15 août 2023).';
-    displayName: 'E-Procurement Submission';
+    objectSet: Iso3166ComCrosswalkEdge.ObjectSet;
+    props: Iso3166ComCrosswalkEdge.Props;
+    linksType: Iso3166ComCrosswalkEdge.Links;
+    strictProps: Iso3166ComCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166ComCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-COM concepts to external registries.';
+    displayName: 'ISO3166-COM Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface EprocurementSubmission extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      subjectGates: $ObjectMetadata.Link<ArmpProcurementGate, true>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166ComConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'submissionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BidAmount'
+       *   display name: 'CanonicalTargetId'
        */
-      bidAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +193,9 @@ export interface EprocurementSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecreeReference'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decreeReference: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface EprocurementSubmission extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEligible'
+       *   display name: 'MappingRelation'
        */
-      isEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionId'
+       *   display name: 'OntologyVerificationState'
        */
-      submissionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenderReference'
+       *   display name: 'TargetConceptCode'
        */
-      tenderReference: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface EprocurementSubmission extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EprocurementSubmission';
+    rid: 'ri.Iso3166ComCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'submissionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EprocurementSubmission = {
+export const Iso3166ComCrosswalkEdge = {
   type: 'object',
-  apiName: 'EprocurementSubmission',
+  apiName: 'Iso3166ComCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'submissionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EprocurementSubmission',
+    rid: 'ri.Iso3166ComCrosswalkEdge',
   },
-} satisfies EprocurementSubmission & { internalDoNotUseMetadata: { rid: string } } as EprocurementSubmission;
+} satisfies Iso3166ComCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166ComCrosswalkEdge;
